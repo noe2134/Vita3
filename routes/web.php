@@ -69,8 +69,6 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-
-
 Route::prefix('config')->name('config.')->group(function () {
     // CRUD Almacenes - definido manualmente
     Route::get('/almacenes', [AlmacenController::class, 'index'])->name('almacenes.index');
@@ -83,6 +81,7 @@ Route::prefix('config')->name('config.')->group(function () {
     // CRUD Proveedores - usando resource para todas las rutas
     Route::resource('proveedores', ProveedorController::class);
 
+    
     Route::resource('usuarios', UsuariosController::class);
 
     // CRUD Perfumes - usando resource para todas las rutas
