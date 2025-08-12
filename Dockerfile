@@ -7,7 +7,8 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install zip pdo
 
 # Instalar extensión MongoDB para PHP
-RUN pecl install mongodb && docker-php-ext-enable mongodb
+RUN pecl install mongodb-1.21.1 && docker-php-ext-enable mongodb
+
 
 # Habilitar mod_rewrite en Apache para Laravel
 RUN a2enmod rewrite
